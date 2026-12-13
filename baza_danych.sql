@@ -1,0 +1,54 @@
+CREATE TABLE IF NOT EXISTS Pozycje (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    Typ_Pozycji TEXT NOT NULL,
+    Nazwa TEXT NOT NULL,
+    Miasto TEXT NOT NULL,
+    Cena_Bazowa REAL NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS Kina (
+    Pozycja_Id INTEGER PRIMARY KEY,
+    Liczba_Sal INTEGER NOT NULL,
+    FOREIGN KEY (Pozycja_Id) REFERENCES Pozycje (Id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS Sale (
+    Pozycja_Id INTEGER PRIMARY KEY,
+    Numer_Sali INTEGER NOT NULL,
+    Liczba_Rzedow INTEGER NOT NULL,
+    Liczba_Miejsc INTEGER NOT NULL,
+    FOREIGN KEY (Pozycja_Id) REFERENCES Pozycje (Id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS Filmy (
+    Pozycja_Id INTEGER PRIMARY KEY,
+    Gatunek TEXT NOT NULL,
+    Czas_Trwania_Min INTEGER NOT NULL,
+    FOREIGN KEY (Pozycja_Id) REFERENCES Pozycje (Id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS Seanse (
+    Pozycja_Id INTEGER PRIMARY KEY,
+    Numer_Sali INTEGER NOT NULL,
+    Format_Projekcji TEXT NOT NULL,
+    Godzina_Seansu TEXT NOT NULL,
+    FOREIGN KEY (Pozycja_Id) REFERENCES Pozycje (Id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS Klienci (
+    Pozycja_Id INTEGER PRIMARY KEY,
+    Email TEXT NOT NULL,
+    Telefon TEXT NOT NULL,
+    FOREIGN KEY (Pozycja_Id) REFERENCES Pozycje (Id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS Rezerwacje (
+    Pozycja_Id INTEGER PRIMARY KEY,
+    Seans_Id INTEGER NOT NULL,
+    Imie_Nazwisko TEXT NOT NULL,
+    Rzad INTEGER NOT NULL,
+    Miejsce INTEGER NOT NULL,
+    Taryfa TEXT NOT NULL,
+    Status TEXT NOT NULL,
+    FOREIGN KEY (Pozycja_Id) REFERENCES Pozycje (Id) ON DELETE CASCADE
+);
